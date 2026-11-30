@@ -44,7 +44,7 @@ export default class Request {
 
     #data = new Map();
 
-    constructor(request) {
+    constructor(request, basePath = "/") {
         if (!(request instanceof http.IncomingMessage)) {
             throw new TypeError("request must be a IncomingMessage");
         }
@@ -54,7 +54,7 @@ export default class Request {
         this.#prepareCookies();
         this.#location = new ReadonlyURL(request.url, this.#host);
         this.#originalPath = `/${this.#location.pathname.replace(/(^\/|\/$)/g, "")}`;
-        this.#internalPath = this.#originalPath;
+        this.#internalPath = this.#originalPath.replace(basePath, "/");
     }
 
     get #host() {

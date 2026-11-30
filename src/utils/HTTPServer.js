@@ -78,7 +78,7 @@ export default class HTTPServer extends LoggableMixin() {
     }
 
     async #handleRequest(serverRequest, serverResponse) {
-        let request = new Request(serverRequest);
+        let request = new Request(serverRequest, this.#basePath);
         const response = new Response(serverResponse);
 
         const originalPath = request.originalPath;
@@ -90,7 +90,7 @@ export default class HTTPServer extends LoggableMixin() {
             return;
         }
 
-        const requestPath = originalPath.replace(this.#basePath, "/");
+        const requestPath = request.internalPath;
 
         const permissions = this.#permissionManager.get(requestPath);
         if (permissions != null && !permissions.public) {

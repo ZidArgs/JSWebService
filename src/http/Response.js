@@ -1,5 +1,7 @@
 import http from "http";
 import {Readable} from "stream";
+import Enum from "@emcjs/core/enum/Enum.js";
+import HTTPHeader from "@emcjs/core/enum/http/HTTPHeader.js";
 import {
     isArrayOf,
     isDict,
@@ -106,13 +108,13 @@ export default class Response {
     }
 
     setHeader(name, value) {
-        if (!isStringNotEmpty(name)) {
+        if (!isStringNotEmpty(name) && !(name instanceof HTTPHeader)) {
             throw new TypeError("header name must be a non empty string");
         }
-        if (!isNumberNotNaN(value) && !isString(value) && isArrayOf(value, isString)) {
+        if (!isNumberNotNaN(value) && !isString(value) && !isArrayOf(value, isString) && !(name instanceof Enum)) {
             throw new TypeError("header value must either a number, a string or an array of strings");
         }
-        name = name.toLowerCase();
+        name = name.toString().toLowerCase();
         if (name !== "set-cookie") {
             if (!this.#response.headersSent) {
                 this.#headers.set(name, value);
