@@ -1,6 +1,7 @@
+import {jsonReplacer_RegExp} from "@emcjs/core/util/json/values/JSONValue_RegExp.js";
 import fs from "fs";
 import path from "path";
-import {jsonReplacer_RegExp} from "@emcjs/core/util/json/values/JSONValue_RegExp.js";
+
 import ServiceModule from "../ServiceModule.js";
 
 const DEFAULT_INDEX_FILES = ["index.html", "index.htm"];
@@ -12,6 +13,7 @@ const DEFAULT_MIME_TYPES = {
     "html?": "text/html; charset=utf-8",
     "css": "text/css; charset=utf-8",
     "m?js": "text/javascript; charset=utf-8",
+    "wasm": "application/wasm",
     // most common image types
     "ico": "image/x-icon",
     "png": "image/png",
